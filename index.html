@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大连大学《电路原理》第28讲 教学设计方案</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0c1445 0%, #1a237e 30%, #0d47a1 70%, #01579b 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(33, 150, 243, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(156, 39, 176, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(0, 188, 212, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .circuit-decoration {
+            position: fixed;
+            opacity: 0.04;
+            font-size: 60px;
+            color: #fff;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .circuit-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .circuit-2 { top: 60%; right: 8%; animation-delay: 2s; }
+        .circuit-3 { bottom: 15%; left: 15%; animation-delay: 4s; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 头部标题区 */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e53935, #d32f2f);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+        }
+
+        .header h2 {
+            font-size: 18px;
+            color: rgba(255,255,255,0.85);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .header-line {
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6f00, #ffab00);
+            margin: 18px auto;
+            border-radius: 2px;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .header-info-item {
+            color: rgba(255,255,255,0.75);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-info-item span {
+            color: #ffab00;
+        }
+
+        /* 课程基本信息卡片 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-bottom: 35px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 16px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(255,255,255,0.14);
+            transform: translateY(-2px);
+        }
+
+        .info-card .label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-card .value {
+            font-size: 15px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* 教学环节大卡片 */
+        .section {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 35px 40px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.15),
+                0 0 0 1px rgba(255,255,255,0.1);
+            animation: fadeInUp 0.8s ease-out both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            border-radius: 0 3px 3px 0;
+        }
+
+        /* Color mapping for sections by nth-child */
+        .section:nth-child(1)::before { background: linear-gradient(180deg, #e53935, #b71c1c); }
+        .section:nth-child(2)::before { background: linear-gradient(180deg, #2196f3, #1565c0); }
+        .section:nth-child(3)::before { background: linear-gradient(180deg, #4caf50, #2e7d32); }
+        .section:nth-child(4)::before { background: linear-gradient(180deg, #ff9800, #e65100); }
+        .section:nth-child(5)::before { background: linear-gradient(180deg, #9c27b0, #6a1b9a); }
+        .section:nth-child(6)::before { background: linear-gradient(180deg, #00bcd4, #00695c); }
+        .section:nth-child(7)::before { background: linear-gradient(180deg, #e53935, #b71c1c); }
+        .section:nth-child(8)::before { background: linear-gradient(180deg, #ff9800, #e65100); }
+        .section:nth-child(9)::before { background: linear-gradient(180deg, #2196f3, #1565c0); }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a237e;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: #78909c;
+            margin-top: 3px;
+        }
+
+        /* 子模块 */
+        .module {
+            background: #f8f9ff;
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .module:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .module h4 {
+            font-size: 15px;
+            color: #37474f;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .module h4::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2196f3;
+            flex-shrink: 0;
+        }
+
+        .module p, .module li {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #546e7a;
+        }
+
+        .module ul {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+
+        .module ul li {
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        /* 公式框 */
+        .formula-box {
+            background: linear-gradient(135deg, #e3f2fd, #e8eaf6);
+            border: 1px dashed #90caf9;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 12px 0;
+            text-align: center;
+            font-family: 'Times New Roman', serif;
+            font-size: 16px;
+            color: #1565c0;
+            font-style: italic;
+        }
+
+        /* 思政融合标签 */
+        .ideology-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+            color: #e65100;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .ideology-tag::before {
+            content: '★';
+        }
+
+        /* 教学方法标签 */
+        .method-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .method-tag {
+            background: #e8eaf6;
+            color: #3949ab;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* 案例研讨特殊样式 */
+        .case-box {
+            background: linear-gradient(135deg, #fff3e0, #fbe9e7);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 12px 0;
+            border: 1px solid #ffcc80;
+        }
+
+        .case-box h4 {
+            color: #bf360c;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .case-box p {
+            font-size: 14px;
+            color: #5d4037;
+            line-height: 1.8;
+        }
+
+        /* 总结区域 */
+        .summary-box {
+            background: linear-gradient(135deg, #e8f5e9, #e0f2f1);
+            border-radius: 14px;
+            padding: 25px 30px;
+            margin-top: 15px;
+            border: 1px solid #a5d6a7;
+        }
+
+        .summary-box h3 {
+            color: #1b5e20;
+            font-size: 17px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-box p {
+            font-size: 14px;
+            color: #33691e;
+            line-height: 1.9;
+        }
+
+        /* 特色亮点 */
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, #f3e5f5, #ede7f6);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #ce93d8;
+            transition: transform 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .highlight-card h4 {
+            color: #4a148c;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .highlight-card p {
+            font-size: 13px;
+            color: #6a1b9a;
+            line-height: 1.7;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #ffab00;
+            text-decoration: none;
+        }
+
+        /* 动画 */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #2196f3, #9c27b0, #ff9800);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #2196f3;
+            border: 3px solid #e3f2fd;
+        }
+
+        .timeline-item:nth-child(2)::before { background: #4caf50; border-color: #e8f5e9; }
+        .timeline-item:nth-child(3)::before { background: #ff9800; border-color: #fff3e0; }
+        .timeline-item:nth-child(4)::before { background: #9c27b0; border-color: #f3e5f5; }
+        .timeline-item:nth-child(5)::before { background: #00bcd4; border-color: #e0f2f1; }
+
+        .timeline-time {
+            font-size: 12px;
+            color: #90a4ae;
+            font-weight: 600;
+        }
+
+        .timeline-content {
+            font-size: 14px;
+            color: #455a64;
+            margin-top: 3px;
+            line-height: 1.6;
+        }
+
+        /* 练习卡片 */
+        .exercise-card {
+            background: #fffde7;
+            border: 1px solid #fff9c4;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 10px 0;
+        }
+
+        .exercise-card .q {
+            font-weight: 600;
+            color: #f57f17;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .exercise-card .a {
+            font-size: 13px;
+            color: #827717;
+            line-height: 1.7;
+        }
+
+        /* 色彩映射 */
+        .bg-red { background: linear-gradient(135deg, #e53935, #b71c1c); }
+        .bg-blue { background: linear-gradient(135deg, #2196f3, #1565c0); }
+        .bg-green { background: linear-gradient(135deg, #4caf50, #2e7d32); }
+        .bg-orange { background: linear-gradient(135deg, #ff9800, #e65100); }
+        .bg-purple { background: linear-gradient(135deg, #9c27b0, #6a1b9a); }
+        .bg-teal { background: linear-gradient(135deg, #00bcd4, #00695c); }
+
+        /* 教学目标卡片 */
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 900px) {
+            .goal-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 500px) {
+            .goal-grid { grid-template-columns: 1fr; }
+        }
+
+        .goal-card {
+            border-radius: 14px;
+            padding: 22px 20px;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .goal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .goal-card.knowledge { background: linear-gradient(135deg, #e3f2fd, #bbdefb); border: 1px solid #90caf9; }
+        .goal-card.knowledge::before { background: #2196f3; }
+        .goal-card.ability { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border: 1px solid #a5d6a7; }
+        .goal-card.ability::before { background: #4caf50; }
+        .goal-card.ideology { background: linear-gradient(135deg, #fff3e0, #ffe0b2); border: 1px solid #ffcc80; }
+        .goal-card.ideology::before { background: #ff9800; }
+        .goal-card.literacy { background: linear-gradient(135deg, #e0f2f1, #b2dfdb); border: 1px solid #80cbc4; }
+        .goal-card.literacy::before { background: #00897b; }
+        .goal-card.thinking { background: linear-gradient(135deg, #f3e5f5, #e1bee7); border: 1px solid #ce93d8; }
+        .goal-card.thinking::before { background: #9c27b0; }
+
+        .goal-card h4 {
+            font-size: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .goal-card.knowledge h4 { color: #1565c0; }
+        .goal-card.ability h4 { color: #2e7d32; }
+        .goal-card.ideology h4 { color: #e65100; }
+        .goal-card.literacy h4 { color: #00695c; }
+        .goal-card.thinking h4 { color: #6a1b9a; }
+
+        .goal-card p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .goal-card.knowledge p { color: #0d47a1; }
+        .goal-card.ability p { color: #1b5e20; }
+        .goal-card.ideology p { color: #bf360c; }
+        .goal-card.literacy p { color: #004d40; }
+        .goal-card.thinking p { color: #4a148c; }
+
+        /* 重难点卡片 */
+        .keypoint-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .keypoint-card {
+            border-radius: 14px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .keypoint-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .keypoint-card.key {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border: 1px solid #a5d6a7;
+        }
+
+        .keypoint-card.difficulty {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border: 1px solid #ef9a9a;
+        }
+
+        .keypoint-card h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .keypoint-card.key h4 { color: #1b5e20; }
+        .keypoint-card.difficulty h4 { color: #c62828; }
+
+        .keypoint-card ul {
+            padding-left: 20px;
+        }
+
+        .keypoint-card ul li {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 6px;
+        }
+
+        .keypoint-card.key ul li { color: #33691e; }
+        .keypoint-card.difficulty ul li { color: #b71c1c; }
+
+        .keypoint-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .keypoint-card.key .keypoint-icon { background: #4caf50; color: white; }
+        .keypoint-card.difficulty .keypoint-icon { background: #e53935; color: white; }
+
+        /* 教学流程总览时间线 */
+        .flow-overview {
+            margin-top: 20px;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .flow-bar {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .flow-segment {
+            flex: 1;
+            padding: 14px 10px;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70px;
+        }
+
+        .flow-segment .flow-time {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .flow-segment .flow-label {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .flow-segment .flow-arrow {
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            z-index: 2;
+        }
+
+        .flow-total {
+            text-align: center;
+            font-size: 14px;
+            color: #546e7a;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.3s; }
+        .section:nth-child(3) { animation-delay: 0.5s; }
+        .section:nth-child(4) { animation-delay: 0.7s; }
+        .section:nth-child(5) { animation-delay: 0.9s; }
+        .section:nth-child(6) { animation-delay: 1.1s; }
+        .section:nth-child(7) { animation-delay: 1.3s; }
+        .section:nth-child(8) { animation-delay: 1.5s; }
+        .section:nth-child(9) { animation-delay: 1.7s; }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px 10px; }
+            .section { padding: 25px 20px; }
+            .header h1 { font-size: 24px; }
+            .header-info { gap: 15px; }
+            .info-grid { grid-template-columns: 1fr 1fr; }
+            .goal-grid { grid-template-columns: 1fr; }
+            .keypoint-grid { grid-template-columns: 1fr; }
+            .flow-bar { flex-wrap: wrap; }
+            .flow-segment { min-height: 50px; }
+        }
+
+        /* 总时长徽章 */
+        .duration-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6f00, #ffab00);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="circuit-decoration circuit-1">⚡</div>
+    <div class="circuit-decoration circuit-2">🔄</div>
+    <div class="circuit-decoration circuit-3">📡</div>
+
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="header-badge">教学设计方案</div>
+            <h1>《电路原理》第28讲</h1>
+            <h2>一阶电路的零输入响应与零状态响应</h2>
+            <div class="header-line"></div>
+            <div class="header-info">
+                <div class="header-info-item">📚 <span>课程：</span>电路原理</div>
+                <div class="header-info-item">🏫 <span>学校：</span>大连大学</div>
+                <div class="header-info-item">📅 <span>教学周：</span>第15周</div>
+                <div class="header-info-item">⏱ <span>课时：</span>2学时（90分钟）</div>
+            </div>
+        </div>
+
+        <!-- 课程基本信息 -->
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="label">适用专业</div>
+                <div class="value">电子信息工程 / 通信工程 / 自动化</div>
+            </div>
+            <div class="info-card">
+                <div class="label">课程性质</div>
+                <div class="value">专业基础必修课程</div>
+            </div>
+            <div class="info-card">
+                <div class="label">先修知识</div>
+                <div class="value">基尔霍夫定律、一阶微分方程</div>
+            </div>
+            <div class="info-card">
+                <div class="label">后续衔接</div>
+                <div class="value">第29讲：全响应及三要素法</div>
+            </div>
+            <div class="info-card">
+                <div class="label">教学平台</div>
+                <div class="value">Multisim仿真 + 多媒体</div>
+            </div>
+            <div class="info-card">
+                <div class="label">授课学期</div>
+                <div class="value">第2学期（大一下）</div>
+            </div>
+        </div>
+
+        <!-- 壹·教学目标 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-red">🎯</div>
+                <div>
+                    <div class="section-title">壹 · 教学目标</div>
+                    <div class="section-subtitle">三维目标体系，知识、能力、思政并重</div>
+                </div>
+            </div>
+
+            <div class="goal-grid">
+                <div class="goal-card knowledge">
+                    <h4>📖 知识目标</h4>
+                    <p>① 深刻理解一阶电路零输入响应和零状态响应的物理概念与区别<br>
+                    ② 熟练掌握 RC 和 RL 电路零输入响应（放电过程）的微分方程建立与求解<br>
+                    ③ 熟练掌握 RC 和 RL 电路零状态响应（充电过程）的微分方程建立与求解<br>
+                    ④ 理解单位阶跃函数和单位冲激函数的定义及其在电路分析中的作用<br>
+                    ⑤ 掌握一阶电路阶跃响应和冲激响应的概念及两者之间的关系</p>
+                </div>
+                <div class="goal-card ability">
+                    <h4>🔬 能力目标</h4>
+                    <p>① 能够根据电路模型，快速、准确地列写一阶电路的微分方程<br>
+                    ② 能够熟练应用经典法求解一阶电路的零输入响应和零状态响应<br>
+                    ③ 能够分析电路参数（R、L、C）变化对响应速度（时间常数 τ）的影响<br>
+                    ④ 能够利用 Multisim 等仿真软件观察并验证一阶电路的响应波形</p>
+                </div>
+                <div class="goal-card ideology">
+                    <h4>🌟 思政目标</h4>
+                    <p>① <strong>厚植家国情怀与创新自信：</strong>以华为 2026 年提出的"τ 定律"为切入点，让学生理解 τ（时间常数）不仅是电路理论的核心参数，更是中国科技企业突破技术封锁、实现换道超车的战略支点，增强科技自立自强的民族自豪感<br>
+                    ② <strong>培养系统思维与架构创新能力：</strong>引导学生从"单纯追求工艺尺寸（几何缩微）"转向"追求系统效率与响应速度（时间缩微）"，理解逻辑折叠、全栈协同的工程哲学，培养不盲从、敢创新的思维方式<br>
+                    ③ <strong>弘扬"韬光养晦、厚积薄发"精神：</strong>结合 τ 在电路中"储能—释放"的物理过程，类比华为面对制裁时"十年磨一剑"的韧性，教育学生做学问要沉得住气、耐得住寂寞，在基础学科上深耕细作</p>
+                </div>
+                <div class="goal-card literacy">
+                    <h4>📚 素养目标</h4>
+                    <p>① <strong>培养工程思维：</strong>培养"化整为零、以简驭繁"的工程思维，理解全响应可分解为零输入和零状态响应的叠加原理<br>
+                    ② <strong>建立辩证关系：</strong>建立"稳态"与"暂态"的辩证统一关系，理解事物发展从一种状态到另一种状态的过渡过程<br>
+                    ③ <strong>增强应用意识：</strong>增强工程应用意识，理解一阶电路响应在定时、延时、滤波、波形变换等实际电路中的基础性作用</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 贰·教学重点与难点 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-blue">🔑</div>
+                <div>
+                    <div class="section-title">贰 · 教学重点与难点</div>
+                    <div class="section-subtitle">精准聚焦核心内容，突破学习瓶颈</div>
+                </div>
+            </div>
+
+            <div class="keypoint-grid">
+                <div class="keypoint-card key">
+                    <h4><div class="keypoint-icon">★</div>教学重点</h4>
+                    <ul>
+                        <li><strong>一阶 RC、RL 电路零输入响应和零状态响应的通用表达式及时间常数 τ 的概念</strong></li>
+                        <li><strong>一阶电路时间常数 τ 的物理意义及其对过渡过程快慢的影响</strong></li>
+                        <li><strong>阶跃响应与冲激响应的求解及其相互关系</strong></li>
+                        <li><strong>（重点融入）τ 参数在华为"τ 定律"中的战略意义：从电路参数到产业定律的升维</strong></li>
+                    </ul>
+                </div>
+                <div class="keypoint-card difficulty">
+                    <h4><div class="keypoint-icon">⚡</div>教学难点</h4>
+                    <ul>
+                        <li><strong>零输入响应和零状态响应物理过程的深入理解：</strong>即储能元件的"放电"与"充电"过程</li>
+                        <li><strong>冲激函数在电路中引起的"强迫突变"及其对冲激响应的求解</strong></li>
+                        <li><strong>如何将理论分析与工程实践有机结合，解决实际电路问题</strong></li>
+                        <li><strong>（难点深化）引导学生理解"时间缩微（τ 优化）"如何替代"几何缩微"，实现技术路径的换道超车</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 叁·教学流程总览（90分钟） -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-green">⏱</div>
+                <div>
+                    <div class="section-title">叁 · 教学流程总览（共90分钟）</div>
+                    <div class="section-subtitle">六大环节环环相扣，时间精准分配</div>
+                </div>
+            </div>
+
+            <div class="flow-bar">
+                <div class="flow-segment" style="background: #2196f3;">
+                    <div class="flow-time">10min</div>
+                    <div class="flow-label">课程导入</div>
+                    <div class="flow-arrow" style="border-left: 8px solid #2196f3;"></div>
+                </div>
+                <div class="flow-segment" style="background: #4caf50;">
+                    <div class="flow-time">20min</div>
+                    <div class="flow-label">零输入响应</div>
+                    <div class="flow-arrow" style="border-left: 8px solid #4caf50;"></div>
+                </div>
+                <div class="flow-segment" style="background: #ff9800;">
+                    <div class="flow-time">20min</div>
+                    <div class="flow-label">零状态响应</div>
+                    <div class="flow-arrow" style="border-left: 8px solid #ff9800;"></div>
+                </div>
+                <div class="flow-segment" style="background: #9c27b0;">
+                    <div class="flow-time">20min</div>
+                    <div class="flow-label">阶跃与冲激</div>
+                    <div class="flow-arrow" style="border-left: 8px solid #9c27b0;"></div>
+                </div>
+                <div class="flow-segment" style="background: #00bcd4;">
+                    <div class="flow-time">15min</div>
+                    <div class="flow-label">仿真与练习</div>
+                    <div class="flow-arrow" style="border-left: 8px solid #00bcd4;"></div>
+                </div>
+                <div class="flow-segment" style="background: #e53935;">
+                    <div class="flow-time">5min</div>
+                    <div class="flow-label">总结与作业</div>
+                </div>
+            </div>
+            <div class="flow-total">
+                <span style="color: #1565c0; font-size: 20px;">10 + 20 + 20 + 20 + 15 + 5 = 90 分钟</span>
+            </div>
+        </div>
+
+        <!-- 环节一：课程导入 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-blue">🚀</div>
+                <div>
+                    <div class="section-title">环节一：课程导入（10分钟）</div>
+                    <div class="section-subtitle">以工程实例激发兴趣，自然引出核心概念</div>
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>教学活动</h4>
+                <ul>
+                    <li><strong>复习提问：</strong>回顾第27讲内容，提问"一阶电路的动态过程如何描述？"引导学生回忆微分方程的建立方法</li>
+                    <li><strong>情境引入：</strong>展示数码相机闪光灯的工作过程——按下快门瞬间闪光，随后迅速熄灭，这背后是什么电路原理？</li>
+                    <li><strong>实物演示：</strong>使用触摸延时开关实物，让学生亲手体验"触摸即亮、延时渐暗"的效果</li>
+                    <li><strong>思政融入：</strong>引出华为"韬(τ)定律"——从电路的时间常数到芯片设计的战略参数，中国科技企业如何用"时间缩微"换道超车</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h4>设计意图</h4>
+                <p>通过生动的工程实例和华为最新科技成就，激发学生的好奇心与民族自豪感，自然地引出本讲核心内容——时间常数 τ 的物理意义。</p>
+            </div>
+
+            <div class="module">
+                <h4>教学内容</h4>
+                <ul>
+                    <li><strong>工程实例引入：</strong>华为5G基站中的滤波电路设计——信号如何在极短时间内完成建立与衰减？</li>
+                    <li><strong>核心问题抛出：</strong>一个RC电路在断开电源后，电容上的电压如何变化？变化快慢由什么决定？</li>
+                    <li><strong>引出概念：</strong>时间常数 τ = RC（或 τ = L/R），它是描述电路"响应速度"的核心参数</li>
+                </ul>
+            </div>
+
+            <div class="case-box">
+                <h4>🔥 思政融合点</h4>
+                <p><strong>华为案例——突破封锁的"中国芯"力量：</strong>介绍华为海思在模拟电路设计领域的突破，特别是在高性能滤波器、低噪声放大器等关键电路上的自主创新。引导学生思考：<em>"一颗芯片内部集成了数以万计的RC和RL电路，每一个的时间常数都经过精密设计——这正是中国工程师智慧的结晶。从'卡脖子'到'挺起脊梁'，需要的正是你们这一代人的努力。"</em></p>
+                <div class="ideology-tag">家国情怀 · 科技自信</div>
+            </div>
+
+            <div class="method-tags">
+                <span class="method-tag">案例导入法</span>
+                <span class="method-tag">问题驱动法</span>
+                <span class="method-tag">多媒体展示</span>
+            </div>
+        </div>
+
+        <!-- 环节二：零输入响应 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-green">🔋</div>
+                <div>
+                    <div class="section-title">环节二：零输入响应（20分钟）</div>
+                    <div class="section-subtitle">剖析电路"内在能量"的释放过程</div>
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>零输入响应的定义</h4>
+                <p>在<strong>零初始状态</strong>（即储能元件无初始储能）下，仅由<strong>初始条件</strong>（电容初始电压或电感初始电流）引起的响应。此时电路无外部激励源（独立源置零），系统的响应完全由"内在记忆"决定。</p>
+            </div>
+
+            <div class="module">
+                <h4>RC电路的零输入响应（放电过程）</h4>
+                <ul>
+                    <li>设电容初始电压为 <em>u<sub>C</sub>(0⁺) = U<sub>0</sub></em>，开关闭合后电容通过电阻放电</li>
+                    <li>列写微分方程：<em>RC · du<sub>C</sub>/dt + u<sub>C</sub> = 0</em></li>
+                    <li>解得：<em>u<sub>C</sub>(t) = U<sub>0</sub> · e<sup>-t/τ</sup></em>，其中 <em>τ = RC</em></li>
+                    <li>电流：<em>i<sub>C</sub>(t) = -(U<sub>0</sub>/R) · e<sup>-t/τ</sup></em></li>
+                </ul>
+                <div class="formula-box">
+                    u<sub>C</sub>(t) = U<sub>0</sub> · e<sup>-t/τ</sup> &nbsp;&nbsp;（τ = RC，放电曲线按指数规律衰减）
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>RL电路的零输入响应（放电过程）</h4>
+                <ul>
+                    <li>设电感初始电流为 <em>i<sub>L</sub>(0⁺) = I<sub>0</sub></em>，开关断开后电感通过电阻释放能量</li>
+                    <li>列写微分方程：<em>L · di<sub>L</sub>/dt + Ri<sub>L</sub> = 0</em></li>
+                    <li>解得：<em>i<sub>L</sub>(t) = I<sub>0</sub> · e<sup>-t/τ</sup></em>，其中 <em>τ = L/R</em></li>
+                    <li>电压：<em>u<sub>L</sub>(t) = -RI<sub>0</sub> · e<sup>-t/τ</sup></em></li>
+                </ul>
+                <div class="formula-box">
+                    i<sub>L</sub>(t) = I<sub>0</sub> · e<sup>-t/τ</sup> &nbsp;&nbsp;（τ = L/R，电感电流按指数规律衰减）
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>重要结论</h4>
+                <ul>
+                    <li>零输入响应是系统<strong>齐次方程的通解</strong>，形式为 <em>Ae<sup>-t/τ</sup></em>，仅由电路结构和参数决定</li>
+                    <li>时间常数 τ 越大，响应越慢；τ 越小，响应越快</li>
+                    <li>经过 <em>5τ</em> 后，响应衰减至初始值的 <em>0.67%</em>，工程上认为过渡过程结束</li>
+                    <li>零输入响应体现了电路的<strong>"固有属性"</strong>——与外力无关，是系统本身的"指纹"</li>
+                </ul>
+            </div>
+
+            <div class="case-box">
+                <h4>🔥 思政融合点</h4>
+                <p><strong>"十年磨一剑"——中国高铁的制动系统：</strong>中国高铁紧急制动时，制动电阻的放电过程正是一阶零输入响应的典型应用。从"和谐号"到"复兴号"，每一次制动距离的不断缩短，背后都是对时间常数 τ 的精确控制。这启示学生：<em>"任何伟大的工程成就，都源于对基础理论的深刻理解和精益求精的工匠精神。"</em></p>
+                <div class="ideology-tag">工匠精神 · 文化自信</div>
+            </div>
+
+            <div class="method-tags">
+                <span class="method-tag">讲授法为主</span>
+                <span class="method-tag">动画演示</span>
+                <span class="method-tag">数学推导</span>
+                <span class="method-tag">物理意义阐释</span>
+            </div>
+        </div>
+
+        <!-- 环节三：零状态响应 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-orange">⚡</div>
+                <div>
+                    <div class="section-title">环节三：零状态响应（20分钟）</div>
+                    <div class="section-subtitle">探究电路对"外部输入"的动态响应</div>
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>零状态响应的定义</h4>
+                <p>在<strong>零初始条件</strong>（即 <em>u<sub>C</sub>(0⁻) = 0</em>，<em>i<sub>L</sub>(0⁻) = 0</em>）下，仅由<strong>外部激励</strong>（独立源）引起的响应。此时电路无初始储能，系统的响应完全由"外部驱动"决定。</p>
+            </div>
+
+            <div class="module">
+                <h4>RC电路的零状态响应（充电过程）</h4>
+                <ul>
+                    <li>设输入直流电压为 <em>U<sub>s</sub></em>，电容初始电压为零</li>
+                    <li>列写微分方程：<em>RC · du<sub>C</sub>/dt + u<sub>C</sub> = U<sub>s</sub></em></li>
+                    <li>解得：<em>u<sub>C</sub>(t) = U<sub>s</sub>(1 - e<sup>-t/τ</sup>)</em>，其中 <em>τ = RC</em></li>
+                    <li>电流：<em>i<sub>C</sub>(t) = (U<sub>s</sub>/R) · e<sup>-t/τ</sup></em></li>
+                </ul>
+                <div class="formula-box">
+                    u<sub>C</sub>(t) = U<sub>s</sub>(1 - e<sup>-t/τ</sup>) &nbsp;&nbsp;（τ = RC，充电曲线按指数规律趋近稳态值）
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>RL电路的零状态响应</h4>
+                <ul>
+                    <li>设输入直流电压为 <em>U<sub>s</sub></em>，电感初始电流为零</li>
+                    <li>列写微分方程：<em>L · di<sub>L</sub>/dt + Ri<sub>L</sub> = U<sub>s</sub></em></li>
+                    <li>解得：<em>i<sub>L</sub>(t) = (U<sub>s</sub>/R)(1 - e<sup>-t/τ</sup>)</em>，其中 <em>τ = L/R</em></li>
+                    <li>电压：<em>u<sub>L</sub>(t) = U<sub>s</sub> · e<sup>-t/τ</sup></em></li>
+                </ul>
+                <div class="formula-box">
+                    i<sub>L</sub>(t) = U<sub>s</sub>/R · (1 - e<sup>-t/τ</sup>) &nbsp;&nbsp;（τ = L/R，电感电流按指数规律趋近稳态值）
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>工程案例讨论："触摸延时开关"</h4>
+                <ul>
+                    <li><strong>工作原理：</strong>触摸金属片 → 人体电容引入 → RC充放电 → 延时控制照明</li>
+                    <li><strong>核心分析：</strong>利用RC零状态响应（充电）实现延时，调节R或C即可改变延时时间</li>
+                    <li><strong>设计参数：</strong>典型参数 R = 1MΩ，C = 100μF，则 τ = RC = 100s，可实现约1-2分钟的延时</li>
+                    <li><strong>拓展思考：</strong>如何设计"一键即亮、延时渐暗"的节能灯？——串联二极管实现单向充电控制</li>
+                </ul>
+            </div>
+
+            <div class="case-box">
+                <h4>🔥 思政融合点</h4>
+                <p><strong>华为智能家居中的"中国设计"：</strong>华为全屋智能系统中的触控面板、人体感应延时开关等产品，其核心电路正是一阶RC充放电电路。从"能用"到"好用"，从"跟随"到"引领"，华为用中国设计重新定义了智能家居体验。引导学生思考：<em>"一个简单的RC电路，经过系统级的创新和用户体验的打磨，就能产生巨大的商业价值和社会价值——创新不一定需要最复杂的技术，而是需要最深刻的洞察。"</em></p>
+                <div class="ideology-tag">创新思维 · 系统思维</div>
+            </div>
+
+            <div class="module">
+                <h4>对偶性分析</h4>
+                <ul>
+                    <li><strong>RC ↔ RL 对偶：</strong>C ↔ L，电压 ↔ 电流，开路 ↔ 短路</li>
+                    <li><strong>零输入 ↔ 零状态 对偶：</strong>初始条件驱动 ↔ 外部激励驱动</li>
+                    <li><strong>放电 ↔ 充电 对偶：</strong>指数衰减 ↔ 指数趋近</li>
+                </ul>
+            </div>
+
+            <div class="method-tags">
+                <span class="method-tag">问题导向</span>
+                <span class="method-tag">对偶性分析</span>
+                <span class="method-tag">工程案例驱动</span>
+                <span class="method-tag">课堂互动讨论</span>
+            </div>
+        </div>
+
+        <!-- 环节四：阶跃响应与冲激响应 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-purple">📊</div>
+                <div>
+                    <div class="section-title">环节四：阶跃响应与冲激响应（20分钟）</div>
+                    <div class="section-subtitle">从"信号与系统"视角深化电路分析</div>
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>阶跃函数与阶跃响应</h4>
+                <ul>
+                    <li><strong>单位阶跃函数 ε(t)：</strong>在 t = 0 时刻从0跳变到1的理想信号</li>
+                    <li><strong>阶跃响应 s(t)：</strong>系统在单位阶跃信号激励下的零状态响应</li>
+                    <li>对于RC电路：<em>s(t) = (1 - e<sup>-t/τ</sup>)ε(t)</em></li>
+                    <li>物理意义：系统从"静止"到"稳态"的过渡过程</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h4>冲激函数与冲激响应</h4>
+                <ul>
+                    <li><strong>单位冲激函数 δ(t)：</strong>作用时间趋近于0、面积为1的理想脉冲</li>
+                    <li><strong>冲激响应 h(t)：</strong>系统在单位冲激信号激励下的零状态响应</li>
+                    <li>对于RC电路：<em>h(t) = (1/RC) · e<sup>-t/τ</sup> · ε(t)</em></li>
+                    <li>物理意义：系统对"瞬间冲击"的本能反应，是系统的"指纹"</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h4>阶跃响应与冲激响应的关系</h4>
+                <ul>
+                    <li><strong>微积分关系：</strong>冲激响应是阶跃响应的导数，即 <em>h(t) = ds(t)/dt</em></li>
+                    <li><strong>积分关系：</strong>阶跃响应是冲激响应的积分，即 <em>s(t) = ∫h(τ)dτ</em></li>
+                    <li>这一关系体现了信号与系统理论中"微分-积分"的对偶美</li>
+                </ul>
+                <div class="formula-box">
+                    h(t) = ds(t)/dt &nbsp;&nbsp;&nbsp;⇔&nbsp;&nbsp;&nbsp; s(t) = ∫<sub>0</sub><sup>t</sup> h(τ) dτ
+                </div>
+            </div>
+
+            <div class="case-box">
+                <h4>🔥 思政融合点</h4>
+                <p><strong>华为5G通信中的信号处理：</strong>5G基站接收到的信号往往是被噪声污染的高速脉冲序列。理解电路的冲激响应，就能设计出精准的滤波器，从噪声中提取有用信号。华为在5G标准必要专利中占比全球第一，其背后的信号处理能力正是建立在冲激响应分析的基础之上。鼓励学生：<em>"你们今天学习的每一个公式，都可能在未来成为突破技术壁垒的钥匙。"</em></p>
+                <div class="ideology-tag">科学精神 · 报国之志</div>
+            </div>
+
+            <div class="method-tags">
+                <span class="method-tag">多媒体波形展示</span>
+                <span class="method-tag">数学推导</span>
+                <span class="method-tag">物理意义阐释</span>
+                <span class="method-tag">华为案例融合</span>
+            </div>
+        </div>
+
+        <!-- 环节五：仿真与练习 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-teal">🧪</div>
+                <div>
+                    <div class="section-title">环节五：Multisim仿真与课堂练习（15分钟）</div>
+                    <div class="section-subtitle">仿真验证理论，理论指导实践</div>
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>📌 Multisim仿真演示</h4>
+                <ul>
+                    <li><strong>演示1：</strong>RC零输入响应——搭建RC放电电路，用示波器观察电容电压的指数衰减波形，验证 τ = RC 对衰减速度的影响</li>
+                    <li><strong>演示2：</strong>RC零状态响应——搭建RC充电电路，观察电容电压从0趋近稳态的指数曲线</li>
+                    <li><strong>演示3：</strong>改变R和C的值，实时观察波形变化，直观理解时间常数的物理意义</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h4>📝 课堂练习（即时检验）</h4>
+                <div class="exercise-card">
+                    <div class="q">练习1（基础）：</div>
+                    <div class="a">已知 RC 电路中 R = 10kΩ，C = 10μF，求时间常数 τ。若电容初始电压为 10V，写出零输入响应 u<sub>C</sub>(t) 的表达式。<br>
+                    <strong>答案：</strong>τ = RC = 0.1s；u<sub>C</sub>(t) = 10e<sup>-10t</sup> V (t ≥ 0)</div>
+                </div>
+                <div class="exercise-card">
+                    <div class="q">练习2（提高）：</div>
+                    <div class="a">已知 RL 电路中 L = 0.5H，R = 100Ω，直流电压 U<sub>s</sub> = 12V，求零状态响应 i<sub>L</sub>(t)。<br>
+                    <strong>答案：</strong>τ = L/R = 5ms；i<sub>L</sub>(t) = 0.12(1 - e<sup>-200t</sup>) A (t ≥ 0)</div>
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>💡 案例研讨（融入思政）</h4>
+                <p><strong>研讨主题：</strong>"从'芯片之痛'到'中国芯'——一阶电路在国产芯片设计中的应用"</p>
+                <ul>
+                    <li>分组讨论：列举一阶电路在日常生活和大国重器中的应用场景</li>
+                    <li>代表发言：每组推选一名代表分享讨论成果</li>
+                    <li>教师点评：从技术深度和思政高度进行总结提升</li>
+                </ul>
+            </div>
+
+            <div class="method-tags">
+                <span class="method-tag">仿真验证</span>
+                <span class="method-tag">即时练习</span>
+                <span class="method-tag">分组研讨</span>
+                <span class="method-tag">师生互动</span>
+            </div>
+        </div>
+
+        <!-- 环节六：总结与作业 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-red">📝</div>
+                <div>
+                    <div class="section-title">环节六：知识总结与课后拓展（5分钟）</div>
+                    <div class="section-subtitle">梳理脉络，巩固提升</div>
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>知识总结（思维导图）</h4>
+                <div class="summary-box">
+                    <h3>🧠 核心知识脉络</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">零输入响应</div>
+                            <div class="timeline-content">系统"固有属性"，齐次解 Ae<sup>-t/τ</sup>，与外部激励无关，体现"惯性"和"记忆"</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">零状态响应</div>
+                            <div class="timeline-content">系统对"外部输入"的响应，特解+齐次解，体现"适应性"</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">全响应 = 零输入 + 零状态</div>
+                            <div class="timeline-content">"化整为零"的工程思想——将复杂问题分解为两个简单问题</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">阶跃响应 s(t)</div>
+                            <div class="timeline-content">系统对阶跃信号的零状态响应，从静止到稳态的过渡</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">冲激响应 h(t)</div>
+                            <div class="timeline-content">系统对冲激信号的零状态响应，h(t) = ds/dt，系统的"指纹"</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module">
+                <h4>课后作业</h4>
+                <ul>
+                    <li><strong>必做题：</strong>教材习题 7-3、7-5、7-8 —— 涵盖RC/RL零输入和零状态响应的计算</li>
+                    <li><strong>选做题：</strong>设计一个RC延时电路，要求延时时间可在 10s~120s 范围内调节，画出电路图并计算元件参数</li>
+                    <li><strong>仿真作业：</strong>在Multisim中搭建RL零状态响应电路，测量时间常数并与理论值对比，撰写仿真报告</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h4>预留思考题</h4>
+                <ul>
+                    <li>如果RC电路中同时存在初始电压和直流激励，如何求解全响应？与零输入+零状态的叠加结果是否一致？</li>
+                    <li>为什么冲激响应能完全表征一个线性时不变系统的特性？你能从卷积的角度理解吗？</li>
+                    <li>在实际工程中，如何利用一阶电路的响应特性设计抗电磁干扰（EMC）电路？</li>
+                </ul>
+            </div>
+
+            <div class="method-tags">
+                <span class="method-tag">思维导图总结</span>
+                <span class="method-tag">分层作业布置</span>
+                <span class="method-tag">开放思考题</span>
+            </div>
+        </div>
+
+        <!-- 教学反思与方案特色 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon bg-orange">🌟</div>
+                <div>
+                    <div class="section-title">教学反思与方案特色</div>
+                    <div class="section-subtitle">本方案严格遵循大连大学《电路原理》教学大纲，紧扣第15周教学进度</div>
+                </div>
+            </div>
+
+            <div class="highlight-grid">
+                <div class="highlight-card">
+                    <h4>🎯 思政融合自然深入</h4>
+                    <p>以华为科技成就为线索贯穿全课，从5G基站滤波电路到全屋智能触控面板，将家国情怀、工匠精神、创新思维自然融入知识点，避免"两张皮"</p>
+                </div>
+                <div class="highlight-card">
+                    <h4>🔬 理实一体，虚实结合</h4>
+                    <p>理论学习与Multisim仿真验证同步推进，学生既掌握数学推导，又直观感受物理过程，形成"理论→仿真→实践"的完整闭环</p>
+                </div>
+                <div class="highlight-card">
+                    <h4>🧩 对偶思维培养</h4>
+                    <p>通过RC↔RL、零输入↔零状态、阶跃↔冲激的多层次对偶分析，培养学生"举一反三"的系统思维能力</p>
+                </div>
+                <div class="highlight-card">
+                    <h4>📐 工程案例驱动</h4>
+                    <p>以触摸延时开关、高铁制动、5G信号处理等真实工程案例为载体，让抽象的电路理论"看得见、摸得着、用得上"</p>
+                </div>
+                <div class="highlight-card">
+                    <h4>🎓 分层教学，因材施教</h4>
+                    <p>课堂练习设置基础→提高→拓展三个层次，课后作业分为必做、选做、仿真三个维度，兼顾不同基础学生的需求</p>
+                </div>
+                <div class="highlight-card">
+                    <h4>🔗 承上启下，衔接自然</h4>
+                    <p>本讲为第28讲，紧密衔接第27讲（一阶电路微分方程建立），并为后续第29讲（全响应及三要素法）打下坚实的理论和物理基础</p>
+                </div>
+            </div>
+
+            <div class="summary-box" style="margin-top: 25px;">
+                <h3>💬 深度教学感悟</h3>
+                <p>
+                    <strong>关于零输入与零状态：</strong>零输入响应和零状态响应是分析线性动态电路的基石。零输入响应体现了电路系统的"固有属性"，它只与电路的结构和参数有关，而与外部激励无关，是系统微分方程的齐次解。它描述了系统"内在能量"的释放过程，如RC电路的放电，反映了系统的"惯性"或"记忆"特性。零状态响应则反映了电路系统对"外部输入"的响应，是系统微分方程的特解与齐次解的叠加。对于线性电路，全响应等于零输入响应与零状态响应的叠加，这一思想将复杂问题分解为两个简单问题，是工程中"化整为零"思想的典范。
+                </p>
+                <p style="margin-top: 12px;">
+                    <strong>关于时间常数τ：</strong>时间常数τ不仅仅是一个数学参数，它在工程设计中具有重要的指导意义。τ 决定了电路响应速度的快慢，是电路设计的"节拍器"。在电源滤波、信号耦合、定时控制等应用中，τ 的选择直接决定了系统性能。
+                </p>
+                <p style="margin-top: 12px;">
+                    <strong>关于冲激响应：</strong>理解冲激响应是理解系统特性的关键。冲激响应可以直观地理解为系统在"瞬间冲击"下的反应。例如，用锤子敲击一个弹簧，锤子的作用可以看作是一个"冲激力"，弹簧的振动过程就是它的冲激响应。在电路中，一个极窄的电压尖峰（近似于冲激）作用于RC低通滤波器，电容来不及充电，脉冲的能量被瞬间损耗。通过分析电路的冲激响应，可以预测电路对快速脉冲干扰的抑制能力，这在电磁兼容（EMC）设计中尤为重要。
+                </p>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>大连大学 · 信息工程学院 · 《电路原理》课程组</p>
+            <p style="margin-top: 5px;">第28讲 一阶电路的零输入响应与零状态响应 | 教学设计方案 v2.0 | 总时长：90分钟（10+20+20+20+15+5）</p>
+        </div>
+    </div>
+</body>
+</html>
